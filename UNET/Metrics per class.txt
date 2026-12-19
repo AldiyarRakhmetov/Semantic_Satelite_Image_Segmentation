@@ -1,0 +1,7 @@
+TEST  mIoU 0.7447 | mF1 0.8480 | acc 0.8741
+  urban        IoU 0.779  F1 0.876
+  agriculture  IoU 0.858  F1 0.923
+  rangeland    IoU 0.514  F1 0.679
+  forest       IoU 0.719  F1 0.837
+  water        IoU 0.872  F1 0.932
+  barren       IoU 0.726  F1 0.841
