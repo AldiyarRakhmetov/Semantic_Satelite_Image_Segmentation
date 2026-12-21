@@ -2,7 +2,7 @@ import os, cv2, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 
 DATA = "/kaggle/input/databases/aldiyarrakhmetov/database/data"
-OUT = "/kaggle/temp/data"          # scratch space, not saved as notebook output
+OUT = "/kaggle/temp/data"   
 
 def fix(job):
     src, dst = job
@@ -13,7 +13,7 @@ def fix(job):
 for s in ["train", "valid", "test"]:
     os.makedirs(f"{OUT}/{s}/masks", exist_ok=True)
     if not os.path.exists(f"{OUT}/{s}/images"):
-        os.symlink(f"{DATA}/{s}/images", f"{OUT}/{s}/images")   # link instead of copying 9 GB
+        os.symlink(f"{DATA}/{s}/images", f"{OUT}/{s}/images") 
     names = os.listdir(f"{DATA}/{s}/masks")
     jobs = [(f"{DATA}/{s}/masks/{f}", f"{OUT}/{s}/masks/{f}") for f in names]
     with ThreadPoolExecutor(16) as ex:

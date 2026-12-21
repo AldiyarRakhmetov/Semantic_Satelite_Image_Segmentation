@@ -9,12 +9,12 @@ drive.mount('/content/drive')
 
 # ---------- settings ----------
 DATA = "/content/data"
-CKPT = "/content/drive/MyDrive/POV Project/unet_last.pth"   # on Drive so it survives disconnects
+CKPT = "/content/drive/MyDrive/POV Project/unet_last.pth" 
 BEST = "/content/drive/MyDrive/POV Porject/unet_best.pth"
 NUM_CLASSES = 7
-IGNORE = 6                    # unknown + padding
+IGNORE = 6             
 BATCH = 16
-EPOCHS = 1
+EPOCHS = 15
 LR = 1e-4
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -63,7 +63,7 @@ scaler = torch.cuda.amp.GradScaler(enabled=DEVICE == "cuda")
 # ---------- resume if a checkpoint exists ----------
 start_epoch, best_iou = 0, 0.0
 if os.path.exists(CKPT):
-    ck = torch.load(CKPT, map_location=DEVICE)
+    ck = torch.load(CKPT, map_location=DEVICE, weights_only=False)
     model.load_state_dict(ck["model"]); opt.load_state_dict(ck["opt"])
     start_epoch, best_iou = ck["epoch"] + 1, ck["best_iou"]
     print(f"resumed from epoch {start_epoch}")
@@ -75,14 +75,14 @@ def metrics(conf):
     fn = conf.sum(1) - tp
     iou = tp / np.maximum(tp + fp + fn, 1)
     f1 = 2 * tp / np.maximum(2 * tp + fp + fn, 1)
-    present = conf.sum(1) > 0                      # classes that exist in the ground truth
+    present = conf.sum(1) > 0         
     return {"iou": iou, "f1": f1,
             "miou": iou[present].mean(), "mf1": f1[present].mean(),
             "acc": tp.sum() / conf.sum()}
 
 def evaluate(dl):
     model.eval(); loss_sum = 0
-    conf = np.zeros((IGNORE, IGNORE), dtype=np.int64)       # classes 0-5
+    conf = np.zeros((IGNORE, IGNORE), dtype=np.int64) 
     with torch.no_grad():
         for x, y in dl:
             x, y = x.to(DEVICE), y.to(DEVICE)
@@ -113,11 +113,11 @@ for epoch in range(start_epoch, EPOCHS):
     print("  F1  per class:", np.round(m["f1"], 3))
 
     if m["miou"] > best_iou:
-        best_iou = m["miou"]
-        torch.save(model.state_dict(), BEST)          # best weights, for testing/inference
+        best_iou = float(m["miou"])
+        torch.save(model.state_dict(), BEST)      
 
     torch.save({"model": model.state_dict(), "opt": opt.state_dict(),
-                "epoch": epoch, "best_iou": best_iou}, CKPT)
+            "epoch": epoch, "best_iou": float(best_iou)}, CKPT)
 
 
 test_dl = DataLoader(SegDataset(f"{DATA}/test"), batch_size=BATCH, num_workers=2)
