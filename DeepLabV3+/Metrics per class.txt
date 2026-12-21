@@ -1,0 +1,22 @@
+TEST  mIoU 0.6953 | mF1 0.8131 | acc 0.8539
+  urban        IoU 0.786  F1 0.880
+  agriculture  IoU 0.847  F1 0.917
+  rangeland    IoU 0.444  F1 0.615
+  forest       IoU 0.694  F1 0.819
+  water        IoU 0.728  F1 0.842
+  barren       IoU 0.673  F1 0.804
+
+
+BEST VALIDATION RESULTS
+Best epoch: 14
+Validation loss: 0.4760
+Validation mIoU: 0.6997
+Validation mF1: 0.8145
+Validation accuracy: 0.8734
+
+
+FINAL TEST RESULTS
+Test loss: 0.5261
+Test mIoU: 0.6953
+Test mF1: 0.8131
+Test accuracy: 0.8539
